@@ -6,12 +6,13 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import java.awt.event.ActionListener;
+import java.util.Locale;
 import java.awt.event.ActionEvent;
 
 public class JanelaRestaurante {
     
     //metodo que permite desenhar a GUI
-    public void criarJanela() {
+    public void criarJanela(Entrada e1, Entrada e2, Pratocarne pc1, Pratocarne pc2, Pratopeixe pp1, Pratopeixe pp2, Sobremesa s1, Sobremesa s2, Bebida b1, Bebida b2) {
         
         //criar a janela
         JFrame janela = new JFrame("restaurante monumental do java");
@@ -161,31 +162,31 @@ public class JanelaRestaurante {
 
         botao1.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                CriarJanelaEntradas();
+                CriarJanelaEntradas(e1, e2);
             }
         });
 
          botao2.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                CriarJanelaPratoCarne();
+                CriarJanelaPratoCarne(pc1, pc2);
             }
         });
 
         botao3.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                CriarJanelaPratoPeixe();
+                CriarJanelaPratoPeixe(pp1, pp2);
             }
         });
 
          botao4.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                CriarJanelaSobremesa();
+                CriarJanelaSobremesa(s1, s2);
             }
         });
 
         botao5.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                CriarJanelaBebidas();
+                CriarJanelaBebidas(b1, b2);
             }
         });
 
@@ -194,7 +195,7 @@ public class JanelaRestaurante {
     }
 
 
-    public void CriarJanelaEntradas(){
+    public void CriarJanelaEntradas(Entrada e1, Entrada e2){
         //criar janela secundaria
         JFrame janelaEntradas = new JFrame("Entradas");
         janelaEntradas.setSize(400, 300);
@@ -208,11 +209,12 @@ public class JanelaRestaurante {
         titulo.setHorizontalAlignment(JLabel.CENTER);  //alinha o texto ao centro
 
         //primeira entrada
-        JButton btnEntrada1 = new JButton("sopa");
+        JButton btnEntrada1 = new JButton(e1.getNome() + ":  " + String.format(Locale.forLanguageTag("pt-PT"), "%.2f", e1.getPreco()) + "€");
+        //                                                            formata a string,               %.2f especifica o formato, getPreco é o valor a formatar
         btnEntrada1.setBounds(70, 70, 250, 40);
 
         //segunda entrada
-        JButton btnEntrada2 = new JButton("pão");
+        JButton btnEntrada2 = new JButton(e2.getNome() + ":  " + String.format(Locale.forLanguageTag("pt-PT"), "%.2f", e2.getPreco()) + "€");
         btnEntrada2.setBounds(70, 120, 250, 40);
 
         JButton btnVoltar = new JButton("Voltar");
@@ -233,7 +235,7 @@ public class JanelaRestaurante {
         janelaEntradas.setVisible(true);
     }
 
-    public void CriarJanelaPratoCarne(){
+    public void CriarJanelaPratoCarne(Pratocarne pc1, Pratocarne pc2){
         //criar janela secundaria
         JFrame janelaPC = new JFrame("Prato Carne");
         janelaPC.setSize(400, 300);
@@ -247,11 +249,11 @@ public class JanelaRestaurante {
         titulo.setHorizontalAlignment(JLabel.CENTER);  //alinha o texto ao centro
 
         //primeira entrada
-        JButton btnPC1 = new JButton("Carne de aranha frita");
+        JButton btnPC1 = new JButton(pc1.getNome() + ":  " + String.format(Locale.forLanguageTag("pt-PT"), "%.2f", pc1.getPreco()) + "€");
         btnPC1.setBounds(70, 70, 250, 40);
 
         //segunda entrada
-        JButton btnPC2 = new JButton("kebab de espirito de formigas");
+        JButton btnPC2 = new JButton(pc2.getNome() + ":  " + String.format(Locale.forLanguageTag("pt-PT"), "%.2f", pc2.getPreco()) + "€");
         btnPC2.setBounds(70, 120, 250, 40);
 
         JButton btnVoltar = new JButton("Voltar");
@@ -272,7 +274,7 @@ public class JanelaRestaurante {
         janelaPC.setVisible(true);
     }
 
-    public void CriarJanelaPratoPeixe(){
+    public void CriarJanelaPratoPeixe(Pratopeixe pp1, Pratopeixe pp2){
         //criar janela secundaria
         JFrame janelaPP = new JFrame("Prato Peixe");
         janelaPP.setSize(400, 300);
@@ -286,11 +288,11 @@ public class JanelaRestaurante {
         titulo.setHorizontalAlignment(JLabel.CENTER);  //alinha o texto ao centro
 
         //primeira entrada
-        JButton btnPP1 = new JButton("Peixe tartaruga");
+        JButton btnPP1 = new JButton(pp1.getNome() + ":  " + String.format(Locale.forLanguageTag("pt-PT"), "%.2f", pp1.getPreco()) + "€");
         btnPP1.setBounds(70, 70, 250, 40);
 
         //segunda entrada
-        JButton btnPP2 = new JButton("Atum de algas");
+        JButton btnPP2 = new JButton(pp2.getNome() + ":  " + String.format(Locale.forLanguageTag("pt-PT"), "%.2f", pp2.getPreco()) + "€");
         btnPP2.setBounds(70, 120, 250, 40);
 
         JButton btnVoltar = new JButton("Voltar");
@@ -311,7 +313,7 @@ public class JanelaRestaurante {
         janelaPP.setVisible(true);
     }
 
-    public void CriarJanelaSobremesa(){
+    public void CriarJanelaSobremesa(Sobremesa s1, Sobremesa s2){
         //criar janela secundaria
         JFrame janelaS = new JFrame("sobremesas");
         janelaS.setSize(400, 300);
@@ -325,11 +327,11 @@ public class JanelaRestaurante {
         titulo.setHorizontalAlignment(JLabel.CENTER);  //alinha o texto ao centro
 
         //primeira entrada
-        JButton btnS1 = new JButton("pudim");
+        JButton btnS1 = new JButton(s1.getNome() + ":  " + String.format(Locale.forLanguageTag("pt-PT"), "%.2f", s1.getPreco()) + "€");
         btnS1.setBounds(70, 70, 250, 40);
 
         //segunda entrada
-        JButton btnS2 = new JButton("mousse de chocolate");
+        JButton btnS2 = new JButton(s2.getNome() + ":  " + String.format(Locale.forLanguageTag("pt-PT"), "%.2f", s2.getPreco()) + "€");
         btnS2.setBounds(70, 120, 250, 40);
 
         JButton btnVoltar = new JButton("Voltar");
@@ -350,7 +352,7 @@ public class JanelaRestaurante {
         janelaS.setVisible(true);
     }
 
-    public void CriarJanelaBebidas(){
+    public void CriarJanelaBebidas(Bebida b1, Bebida b2){
         //criar janela secundaria
         JFrame janelaB = new JFrame("Bebidas");
         janelaB.setSize(400, 300);
@@ -364,11 +366,11 @@ public class JanelaRestaurante {
         titulo.setHorizontalAlignment(JLabel.CENTER);  //alinha o texto ao centro
 
         //primeira entrada
-        JButton btnB1 = new JButton("cerveja");
+        JButton btnB1 = new JButton(b1.getNome() + ":  " + String.format(Locale.forLanguageTag("pt-PT"), "%.2f", b1.getPreco()) + "€");
         btnB1.setBounds(70, 70, 250, 40);
 
         //segunda entrada
-        JButton btnB2 = new JButton("coca cola");
+        JButton btnB2 = new JButton(b2.getNome() + ":  " + String.format(Locale.forLanguageTag("pt-PT"), "%.2f", b2.getPreco()) + "€");
         btnB2.setBounds(70, 120, 250, 40);
 
         JButton btnVoltar = new JButton("Voltar");
