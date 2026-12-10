@@ -1,0 +1,32 @@
+quando usar scanner tem de por 
+import.java.util.Scanner -- obrigatório
+
+scanner input = new Scanner (System.in) pode escolher valores de fora do computador
+
+
+import java.util.ArrayList;        import arraylista
+import java.util.Scanner;
+
+        Scanner teclado = new Scanner(System.in);
+        ArrayList<String> convidados = new ArrayList<>();  criar lista
+        
+        System.out.println("insira o nome dos participantes da festa:");
+        System.out.println("insira sair para terminar  o programa");
+        
+        while(true){
+            String convidado = teclado.nextLine();
+            if(convidado.equalsIgnoreCase("sair")){    aceita qualquer variação de sair
+                break;
+            };           
+            convidados.add(convidado);    adiciona tudo o que escrever na lista            
+        }
+            
+        System.out.println(".....lista de convidados.....");
+        for(String festa: convidados){
+            System.out.println(festa);
+        }
+             
+        teclado.close();
+
+
+        
